@@ -1,0 +1,15 @@
+# Build output
+target/
+
+# Environment and secret files
+.env
+*.env
+*.pem
+*.key
+application-secret.properties
+application-local.properties
+
+# IDE and log files
+.vscode/
+.idea/
+*.log
