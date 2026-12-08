@@ -27,6 +27,15 @@ function calculate() {
     } else if (operator === "-") {
         result = firstNumber - secondNumber;
     }
+    else if (operator === "*") {
+        result = firstNumber * secondNumber;
+    } else if (operator === "/") {
+        if (secondNumber === 0) {
+            result = "Error";
+        } else {
+            result = firstNumber / secondNumber;
+        }
+    }
 }
 
 updateDisplay(result);
