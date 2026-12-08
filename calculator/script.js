@@ -10,3 +10,23 @@ function pressNumber(number) {
     currentInput = currentInput + number;
     updateDisplay(currentInput);
 }
+
+function pressOperator(op) {
+    firstNumber = Number(currentInput);
+    operator = op;
+    currentInput = "";
+    UupdateDisplay(op);
+}
+
+function calculate() {
+    let secondNumber = Number(currentInput);
+    let result;
+
+    if (operator === "+") {
+        result = firstNumber + secondNumber;
+    } else if (operator === "-") {
+        result = firstNumber - secondNumber;
+    }
+}
+
+updateDisplay(result);
