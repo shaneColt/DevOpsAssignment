@@ -15,32 +15,39 @@ function pressOperator(op) {
     firstNumber = Number(currentInput);
     operator = op;
     currentInput = "";
-    UupdateDisplay(op);
+    updateDisplay(op);
 }
 
 function calculate() {
+    if (operator === null || currentInput === "") {
+        return;
+    }
+
     let secondNumber = Number(currentInput);
     let result;
+
+    if (operator === "/" && secondNumber === 0) {
+        updateDisplay("Error");
+        currentInput = "";
+        firstNumber = null;
+        operator = null;
+        return;
+    }
 
     if (operator === "+") {
         result = firstNumber + secondNumber;
     } else if (operator === "-") {
         result = firstNumber - secondNumber;
-    }
-    else if (operator === "*") {
+    } else if (operator === "*") {
         result = firstNumber * secondNumber;
     } else if (operator === "/") {
-        if (secondNumber === 0) {
-            result = "Error";
-        } else {
-            result = firstNumber / secondNumber;
-        }
+        result = firstNumber / secondNumber;
     }
-}
 
-updateDisplay(result);
-currentInput = String(result);
-operator = null; 
+    updateDisplay(result);
+    currentInput = String(result);
+    operator = null;
+}
 
 function clearCalculator() {
     currentInput = "";
