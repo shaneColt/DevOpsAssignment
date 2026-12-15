@@ -39,3 +39,12 @@ function calculate() {
 }
 
 updateDisplay(result);
+currentInput = String(result);
+operator = null; 
+
+function clearCalculator() {
+    currentInput = "";
+    firstNumber = null;
+    operator = null;
+    updateDisplay("");
+}
