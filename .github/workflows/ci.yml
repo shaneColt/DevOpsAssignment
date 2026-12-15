@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, dev, unit-tests ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  adder-tests:
+    name: Build and test Adder (Java)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: adder
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run unit tests
+        run: mvn -B test
+
+  calculator-check:
+    name: Check Calculator (JavaScript)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check script.js for syntax errors
+        run: node --check calculator/script.js
