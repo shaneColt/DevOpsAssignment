@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 
 class AdderTest {
 
-    @Tests
+    @Test
     void addTwoNumbers() {
         assertEquals(8, Adder.add(3, 5));
     }
