@@ -95,4 +95,14 @@ The following was set up to secure the repository:
 - A security policy (`SECURITY.md`) explaining how to report vulnerabilities
 - Dependabot alerts, security updates and version updates (`.github/dependabot.yml`)
 - Secret scanning and push protection
-- A
+
+
+## Calculator
+
+A basic calculator made with HTML, CSS and JavaScript. It is in the `calculator` folder.
+
+It can add, subtract, multiply and divide two numbers. The C button clears the calculator, and dividing by zero shows "Error".
+
+To use it, open `calculator/index.html` in a web browser.
+
+The work for the calculator was planned and tracked using a GitHub Project board with 10 issues.
